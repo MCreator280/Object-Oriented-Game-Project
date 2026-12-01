@@ -8,6 +8,7 @@ public class GameManagerScript : MonoBehaviour
 {
     public BossUnitScript BossStat;
     public SupportUnitScript SupportStat;
+    public AttackerScript AttackerStat;
 
     public GameState State = GameState.CombatState;
     public SupportAction SupportAState = SupportAction.None;
@@ -36,6 +37,7 @@ public class GameManagerScript : MonoBehaviour
     public TextMeshPro SupportHealthTx;
     public TextMeshPro BossHealthTx;
     public TextMeshPro MagicMeterTx;
+    public TextMeshPro AttackerHealthTx;
 
     //control Inputs
     private InputAction AttackInput;
@@ -46,7 +48,7 @@ public class GameManagerScript : MonoBehaviour
     void Start()
     {
 
-        BossUnitTarget = Random.Range(0,1);
+        //BossUnitTarget = 1;
         //Debug.Log($"BossTarget {BossUnitTarget}");   
 
         AttackInput = InputSystem.actions.FindAction("Attack");
@@ -65,14 +67,25 @@ public class GameManagerScript : MonoBehaviour
         {
             
         }
-        else if (ISPlayerTurn == false && SupportAState != SupportAction.Block )
+        else if (ISPlayerTurn == false && SupportAState != SupportAction.Block && BossUnitTarget == 0)
         {
             //Debug.Log("I'm done with my turn");
             SupportStat.Health--;
             ISPlayerTurn = true;
             tt = TeamTurn.SupportTurn;
         }
-        else if (ISPlayerTurn == false && SupportAState == SupportAction.Block)
+        else if( ISPlayerTurn == false && AttackerAcState != AttackerAction.Block && BossUnitTarget == 1)
+        {
+            AttackerStat.Health--;
+            ISPlayerTurn = true;
+            tt = TeamTurn.SupportTurn;
+        }
+        else if( ISPlayerTurn == false && AttackerAcState == AttackerAction.Block && BossUnitTarget == 1)
+        {
+            ISPlayerTurn = true;
+            tt = TeamTurn.SupportTurn;
+        }
+        else if (ISPlayerTurn == false && SupportAState == SupportAction.Block && BossUnitTarget == 0)
         {
             //Debug.Log("Attack has been blocked");
             ISPlayerTurn = true;
@@ -91,12 +104,13 @@ public class GameManagerScript : MonoBehaviour
                 SupportAState = SupportAction.Attack;
                 tt = TeamTurn.AttackerTurn;
             }
-            else if (ISPlayerTurn && tt == TeamTurn.AttackerTurn)
+            else if (ISPlayerTurn == true && tt == TeamTurn.AttackerTurn)
             {
                 BossStat.Health -= 2;
+                AttackerAcState = AttackerAction.Attack;
                 tt = TeamTurn.None;
                 ISPlayerTurn = false;
-                BossUnitTarget = Random.Range(0,7);
+                BossUnitTarget = Random.Range(0,2);
             }
         }
 
@@ -110,6 +124,13 @@ public class GameManagerScript : MonoBehaviour
                 SupportAState = SupportAction.Block;
                 tt = TeamTurn.AttackerTurn;
             }
+            else if(ISPlayerTurn == true && tt == TeamTurn.AttackerTurn)
+            {
+                AttackerAcState = AttackerAction.Block;
+                tt = TeamTurn.None;
+                ISPlayerTurn = false;
+                BossUnitTarget = Random.Range(0,2);
+            }
         
         }
 
@@ -119,7 +140,9 @@ public class GameManagerScript : MonoBehaviour
         }
 
         SupportHealthTx.text = "Support Health:" + SupportStat.Health;
+        AttackerHealthTx.text = "Attacker Health" + AttackerStat.Health;
         BossHealthTx.text = "Boss Health:" + BossStat.Health;
+
 
         
 

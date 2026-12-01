@@ -1822,7 +1822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6427316a935875c4e98f47495463491c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Health: 14
+  Health: 40
   Attack: 1
 --- !u!1 &1568226882
 GameObject:
@@ -1855,18 +1855,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   BossStat: {fileID: 1525592607}
   SupportStat: {fileID: 704857901}
+  AttackerStat: {fileID: 1213206315}
   State: 1
-  PlayerTState: 1
   SupportAState: 0
   AttackerAcState: 0
-  SupportATurn: 1
-  AttackerATurn: 0
+  TeammateCTurn: 1
   BossActionState: 0
-  BossUnitTarget: 0
+  BossUnitTarget: 1
+  MagicMeter: 0
   PlayerTurnTimer: 0.5
-  SupportISActive: 0
+  ISPlayerTurn: 1
   SupportHealthTx: {fileID: 1327460977}
   BossHealthTx: {fileID: 750686465}
+  MagicMeterTx: {fileID: 0}
+  AttackerHealthTx: {fileID: 1960711046}
 --- !u!4 &1568226884
 Transform:
   m_ObjectHideFlags: 0
@@ -1985,7 +1987,7 @@ GameObject:
   - component: {fileID: 1960711047}
   - component: {fileID: 1960711046}
   m_Layer: 0
-  m_Name: SupportHealth (1)
+  m_Name: AttackerHealth (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
