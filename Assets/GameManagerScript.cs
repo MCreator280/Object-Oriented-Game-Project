@@ -10,31 +10,37 @@ public class GameManagerScript : MonoBehaviour
     public SupportUnitScript SupportStat;
 
     public GameState State = GameState.CombatState;
-    public PlayerTurn PlayerTState = PlayerTurn.ActiveTurn;
     public SupportAction SupportAState = SupportAction.None;
     public AttackerAction AttackerAcState = AttackerAction.None;
 
-    public SupportTurn SupportATurn = SupportTurn.ActiveTurn;
-    public AttackerTurn AttackerATurn = AttackerTurn.None;
+   
 
+    public TeamTurn TeammateCTurn = TeamTurn.SupportTurn;
 
     public BossAction BossActionState = BossAction.None;
 
     public int BossUnitTarget = 0;
 
-    PlayerTurn pt = PlayerTurn.ActiveTurn;
-    SupportTurn st = SupportTurn.ActiveTurn;
-    AttackerTurn at = AttackerTurn.None;
+    public int MagicMeter = 0;
+
+
+    TeamTurn tt = TeamTurn.SupportTurn;
 
     BossAction ba = BossAction.None;
 
     public float PlayerTurnTimer = 2f;
 
 
-    public bool SupportISActive = false;
+    public bool ISPlayerTurn = true;
     
     public TextMeshPro SupportHealthTx;
     public TextMeshPro BossHealthTx;
+    public TextMeshPro MagicMeterTx;
+
+    //control Inputs
+    private InputAction AttackInput;
+    private InputAction BlockInput;
+    private InputAction MagicInput;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -43,6 +49,10 @@ public class GameManagerScript : MonoBehaviour
         BossUnitTarget = Random.Range(0,1);
         //Debug.Log($"BossTarget {BossUnitTarget}");   
 
+        AttackInput = InputSystem.actions.FindAction("Attack");
+        BlockInput = InputSystem.actions.FindAction("Block");
+        MagicInput = InputSystem.actions.FindAction("Magic");
+
     }
 
     // Update is called once per frame
@@ -50,47 +60,42 @@ public class GameManagerScript : MonoBehaviour
     {
 
 
-        if (State == GameState.CombatState)
-        {
-            //Debug.Log("I'm in a fight");
-        }
 
-        if (pt == PlayerTurn.ActiveTurn)
+        if (ISPlayerTurn == true)
         {
             
         }
-        else if (pt == PlayerTurn.None && SupportAState != SupportAction.Block )
+        else if (ISPlayerTurn == false && SupportAState != SupportAction.Block )
         {
-            Debug.Log("I'm done with my turn");
+            //Debug.Log("I'm done with my turn");
             SupportStat.Health--;
-            pt = PlayerTurn.ActiveTurn;
-            st = SupportTurn.ActiveTurn;
+            ISPlayerTurn = true;
+            tt = TeamTurn.SupportTurn;
         }
-        else if (pt == PlayerTurn.None && SupportAState == SupportAction.Block)
+        else if (ISPlayerTurn == false && SupportAState == SupportAction.Block)
         {
-            Debug.Log("Attack has been blocked");
-            pt = PlayerTurn.ActiveTurn;
-            st = SupportTurn.ActiveTurn;
+            //Debug.Log("Attack has been blocked");
+            ISPlayerTurn = true;
+            tt = TeamTurn.SupportTurn;
         }
 
 
         
     
         
-        if(Keyboard.current.aKey.wasPressedThisFrame )
+        if(AttackInput.WasPressedThisFrame())
         {
-            if(pt == PlayerTurn.ActiveTurn && st == SupportTurn.ActiveTurn)
+            if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn)
             {
                 BossStat.Health --;
                 SupportAState = SupportAction.Attack;
-                st = SupportTurn.None;
-                at = AttackerTurn.ActiveTurn;
+                tt = TeamTurn.AttackerTurn;
             }
-            else if (pt == PlayerTurn.ActiveTurn && at == AttackerTurn.ActiveTurn)
+            else if (ISPlayerTurn && tt == TeamTurn.AttackerTurn)
             {
                 BossStat.Health -= 2;
-                pt = PlayerTurn.None;
-                at = AttackerTurn.None;
+                tt = TeamTurn.None;
+                ISPlayerTurn = false;
                 BossUnitTarget = Random.Range(0,7);
             }
         }
@@ -100,11 +105,10 @@ public class GameManagerScript : MonoBehaviour
         if(Keyboard.current.sKey.wasPressedThisFrame)
         {
             //Debug.Log("Time to block");
-            if(pt == PlayerTurn.ActiveTurn && st == SupportTurn.ActiveTurn)
+            if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn)
             {
                 SupportAState = SupportAction.Block;
-                st = SupportTurn.None;
-                at = AttackerTurn.ActiveTurn;
+                tt = TeamTurn.AttackerTurn;
             }
         
         }
@@ -118,13 +122,10 @@ public class GameManagerScript : MonoBehaviour
         BossHealthTx.text = "Boss Health:" + BossStat.Health;
 
         
-        SetPlayerState(pt);
-
-        SetSupportTurnState(st);
-
-        SetAttackerTurnState(at);
 
         SetBossState(ba);
+
+        SetTeamTurn(tt);
 
     }
 
@@ -137,44 +138,21 @@ public class GameManagerScript : MonoBehaviour
         }
     }
 
-    public void SetPlayerState(PlayerTurn pt)
-    {
-        PlayerTState = pt;
-        if(PlayerTState == PlayerTurn.ActiveTurn)
-        {
-            //Debug.Log("My chance to attack now");
-        }
-        else if (PlayerTState == PlayerTurn.None)
-        {
-            //Debug.Log("It's the boss turn");
-        }
-    }
 
-    public void SetSupportTurnState(SupportTurn st)
+    public void SetTeamTurn(TeamTurn tt)
     {
-        SupportATurn = st;
-        if(SupportATurn == SupportTurn.ActiveTurn)
+        TeammateCTurn = tt;
+        if(TeammateCTurn == TeamTurn.SupportTurn)
         {
             Debug.Log("Support Turn");
         }
-        else if (SupportATurn == SupportTurn.None)
-        {
-            Debug.Log("Support Turn has ended");
-        }
-    }
-
-    public void SetAttackerTurnState(AttackerTurn at)
-    {
-        AttackerATurn = at;
-        if(AttackerATurn == AttackerTurn.ActiveTurn)
+        else if (TeammateCTurn == TeamTurn.AttackerTurn)
         {
             Debug.Log("Attacker Turn");
         }
-        else if (AttackerATurn == AttackerTurn.None)
-        {
-            Debug.Log("Attacker Turn has ended");
-        }
     }
+
+
 
     public void SetBossState(BossAction ba)
     {
@@ -199,22 +177,11 @@ public enum GameState
 
 }
 
-public enum PlayerTurn
+public enum TeamTurn
 {
     None = 0,
-    ActiveTurn = 1,
-}
-
-public enum SupportTurn
-{
-    None = 0,
-    ActiveTurn = 1,
-}
-
-public enum AttackerTurn
-{
-    None = 0,
-    ActiveTurn = 1,
+    SupportTurn = 1,
+    AttackerTurn = 2,
 }
 
 public enum SupportAction
