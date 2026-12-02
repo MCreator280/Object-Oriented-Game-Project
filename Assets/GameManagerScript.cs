@@ -14,6 +14,9 @@ public class GameManagerScript : MonoBehaviour
     public SupportAction SupportAState = SupportAction.None;
     public AttackerAction AttackerAcState = AttackerAction.None;
 
+    public Transform SupportPortraitTransform;
+    public Transform AttackPortraitTransform;
+
    
 
     public TeamTurn TeammateCTurn = TeamTurn.SupportTurn;
@@ -30,6 +33,7 @@ public class GameManagerScript : MonoBehaviour
     BossAction ba = BossAction.None;
 
     public float PlayerTurnTimer = 2f;
+
 
 
     public bool ISPlayerTurn = true;
@@ -61,7 +65,9 @@ public class GameManagerScript : MonoBehaviour
     void Update()
     {
 
-
+        MagicMeter = Mathf.Clamp(MagicMeter, 0, 3);
+        SupportStat.Health = Mathf.Clamp(SupportStat.Health, 0, 10);
+        AttackerStat.Health = Mathf.Clamp(AttackerStat.Health, 0, 12);
 
         if (ISPlayerTurn == true)
         {
@@ -70,24 +76,26 @@ public class GameManagerScript : MonoBehaviour
         else if (ISPlayerTurn == false && SupportAState != SupportAction.Block && BossUnitTarget == 0)
         {
             //Debug.Log("I'm done with my turn");
-            SupportStat.Health--;
+            SupportStat.Health -= 2;
             ISPlayerTurn = true;
             tt = TeamTurn.SupportTurn;
         }
         else if( ISPlayerTurn == false && AttackerAcState != AttackerAction.Block && BossUnitTarget == 1)
         {
-            AttackerStat.Health--;
+            AttackerStat.Health -= 2;
             ISPlayerTurn = true;
             tt = TeamTurn.SupportTurn;
         }
         else if( ISPlayerTurn == false && AttackerAcState == AttackerAction.Block && BossUnitTarget == 1)
         {
+            AttackerStat.Health -= 1;
             ISPlayerTurn = true;
             tt = TeamTurn.SupportTurn;
         }
         else if (ISPlayerTurn == false && SupportAState == SupportAction.Block && BossUnitTarget == 0)
         {
             //Debug.Log("Attack has been blocked");
+            SupportStat.Health -= 1;
             ISPlayerTurn = true;
             tt = TeamTurn.SupportTurn;
         }
@@ -103,6 +111,7 @@ public class GameManagerScript : MonoBehaviour
                 BossStat.Health --;
                 SupportAState = SupportAction.Attack;
                 tt = TeamTurn.AttackerTurn;
+                MagicMeter ++;
             }
             else if (ISPlayerTurn == true && tt == TeamTurn.AttackerTurn)
             {
@@ -111,6 +120,7 @@ public class GameManagerScript : MonoBehaviour
                 tt = TeamTurn.None;
                 ISPlayerTurn = false;
                 BossUnitTarget = Random.Range(0,2);
+                MagicMeter ++;
             }
         }
 
@@ -123,6 +133,7 @@ public class GameManagerScript : MonoBehaviour
             {
                 SupportAState = SupportAction.Block;
                 tt = TeamTurn.AttackerTurn;
+                MagicMeter ++;
             }
             else if(ISPlayerTurn == true && tt == TeamTurn.AttackerTurn)
             {
@@ -130,8 +141,31 @@ public class GameManagerScript : MonoBehaviour
                 tt = TeamTurn.None;
                 ISPlayerTurn = false;
                 BossUnitTarget = Random.Range(0,2);
+                MagicMeter ++;
             }
         
+        }
+
+        if(Keyboard.current.dKey.wasPressedThisFrame)
+        {
+            if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn && MagicMeter > 0 && SupportStat.Health < 10 && AttackerStat.Health < 12)
+            {
+                SupportAState = SupportAction.Magic;
+                SupportStat.Health += 2;
+                AttackerStat.Health += 2;
+                tt = TeamTurn.AttackerTurn;
+                MagicMeter --;
+            }
+            else if(ISPlayerTurn == true && tt == TeamTurn.AttackerTurn && MagicMeter > 0)
+            {
+                AttackerAcState = AttackerAction.Magic;
+                BossStat.Health -= 4;
+                tt = TeamTurn.None;
+                ISPlayerTurn = false;
+                BossUnitTarget = Random.Range(0,2);
+                MagicMeter --;
+
+            }
         }
 
         if(BossStat.Health <= 0)
@@ -139,9 +173,10 @@ public class GameManagerScript : MonoBehaviour
             SceneManager.LoadScene("WinScreen");
         }
 
-        SupportHealthTx.text = "Support Health:" + SupportStat.Health;
-        AttackerHealthTx.text = "Attacker Health" + AttackerStat.Health;
+        SupportHealthTx.text = "Spirit " + SupportStat.Health + "/10";
+        AttackerHealthTx.text = "Caster" + AttackerStat.Health + "/12";
         BossHealthTx.text = "Boss Health:" + BossStat.Health;
+        MagicMeterTx.text = "Magic Meter: " + MagicMeter;
 
 
         
@@ -168,10 +203,19 @@ public class GameManagerScript : MonoBehaviour
         if(TeammateCTurn == TeamTurn.SupportTurn)
         {
             Debug.Log("Support Turn");
+            SupportPortraitTransform.position = new Vector3 (-6.68f, -3.34f, 0);
+            AttackPortraitTransform.position = new Vector3 (-6.68f, -20.34f, 0);
+            SupportHealthTx.gameObject.SetActive(true);
+            AttackerHealthTx.gameObject.SetActive(true);
         }
+    
         else if (TeammateCTurn == TeamTurn.AttackerTurn)
         {
             Debug.Log("Attacker Turn");
+            SupportPortraitTransform.position = new Vector3 (-6.68f, -20.34f, 0);
+            AttackPortraitTransform.position = new Vector3 (-6.68f, -3.34f, 0);
+            SupportHealthTx.gameObject.SetActive(false);
+            AttackerHealthTx.gameObject.SetActive(false);
         }
     }
 
@@ -213,6 +257,7 @@ public enum SupportAction
     Attack = 1,
     Block = 2,
     Magic = 3,
+    Dead = 4,
 }
 
 public enum AttackerAction
@@ -221,6 +266,7 @@ public enum AttackerAction
     Attack = 1,
     Block = 2,
     Magic = 3,
+    Dead = 4,
 }
 
 public enum BossAction
