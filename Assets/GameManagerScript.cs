@@ -205,8 +205,6 @@ public class GameManagerScript : MonoBehaviour
             Debug.Log("Support Turn");
             SupportPortraitTransform.position = new Vector3 (-6.68f, -3.34f, 0);
             AttackPortraitTransform.position = new Vector3 (-6.68f, -20.34f, 0);
-            SupportHealthTx.gameObject.SetActive(true);
-            AttackerHealthTx.gameObject.SetActive(true);
         }
     
         else if (TeammateCTurn == TeamTurn.AttackerTurn)
@@ -214,8 +212,6 @@ public class GameManagerScript : MonoBehaviour
             Debug.Log("Attacker Turn");
             SupportPortraitTransform.position = new Vector3 (-6.68f, -20.34f, 0);
             AttackPortraitTransform.position = new Vector3 (-6.68f, -3.34f, 0);
-            SupportHealthTx.gameObject.SetActive(false);
-            AttackerHealthTx.gameObject.SetActive(false);
         }
     }
 
