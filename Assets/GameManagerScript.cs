@@ -28,15 +28,18 @@ public class GameManagerScript : MonoBehaviour
     public int MagicMeter = 0;
 
 
-    TeamTurn tt = TeamTurn.SupportTurn;
+    //TeamTurn tt = TeamTurn.SupportTurn;
 
-    BossAction ba = BossAction.None;
+    //BossAction ba = BossAction.None;
 
     public float PlayerTurnTimer = 2f;
 
 
 
-    public bool ISPlayerTurn = true;
+   //public bool ISPlayerTurn = true;
+
+    public bool SupportBlock = false;
+    public bool AttackBlock = false;
     
     public TextMeshPro SupportHealthTx;
     public TextMeshPro BossHealthTx;
@@ -48,16 +51,20 @@ public class GameManagerScript : MonoBehaviour
     private InputAction BlockInput;
     private InputAction MagicInput;
 
+    public CharacterScript ActiveChar;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
+        ActiveChar = SupportStat;
+
         //BossUnitTarget = 1;
         //Debug.Log($"BossTarget {BossUnitTarget}");   
 
-        AttackInput = InputSystem.actions.FindAction("Attack");
-        BlockInput = InputSystem.actions.FindAction("Block");
-        MagicInput = InputSystem.actions.FindAction("Magic");
+        // AttackInput = InputSystem.actions.FindAction("Attack");
+        // BlockInput = InputSystem.actions.FindAction("Block");
+        // MagicInput = InputSystem.actions.FindAction("Magic");
 
     }
 
@@ -65,113 +72,117 @@ public class GameManagerScript : MonoBehaviour
     void Update()
     {
 
+        if(ActiveChar != null)
+            ActiveChar.TakeTurn();
+
+
         MagicMeter = Mathf.Clamp(MagicMeter, 0, 3);
         SupportStat.Health = Mathf.Clamp(SupportStat.Health, 0, 10);
         AttackerStat.Health = Mathf.Clamp(AttackerStat.Health, 0, 12);
 
-        if (ISPlayerTurn == true)
-        {
+        // if (ISPlayerTurn == true)
+        // {
             
-        }
-        else if (ISPlayerTurn == false && SupportAState != SupportAction.Block && BossUnitTarget == 0)
-        {
-            //Debug.Log("I'm done with my turn");
-            SupportStat.Health -= 2;
-            ISPlayerTurn = true;
-            tt = TeamTurn.SupportTurn;
-        }
-        else if( ISPlayerTurn == false && AttackerAcState != AttackerAction.Block && BossUnitTarget == 1)
-        {
-            AttackerStat.Health -= 2;
-            ISPlayerTurn = true;
-            tt = TeamTurn.SupportTurn;
-        }
-        else if( ISPlayerTurn == false && AttackerAcState == AttackerAction.Block && BossUnitTarget == 1)
-        {
-            AttackerStat.Health -= 1;
-            ISPlayerTurn = true;
-            tt = TeamTurn.SupportTurn;
-        }
-        else if (ISPlayerTurn == false && SupportAState == SupportAction.Block && BossUnitTarget == 0)
-        {
-            //Debug.Log("Attack has been blocked");
-            SupportStat.Health -= 1;
-            ISPlayerTurn = true;
-            tt = TeamTurn.SupportTurn;
-        }
+        // }
+        // else if (ISPlayerTurn == false && SupportAState != SupportAction.Block && BossUnitTarget == 0)
+        // {
+        //     //Debug.Log("I'm done with my turn");
+        //     SupportStat.Health -= 2;
+        //     ISPlayerTurn = true;
+        //     tt = TeamTurn.SupportTurn;
+        // }
+        // else if( ISPlayerTurn == false && AttackerAcState != AttackerAction.Block && BossUnitTarget == 1)
+        // {
+        //     AttackerStat.Health -= 2;
+        //     ISPlayerTurn = true;
+        //     tt = TeamTurn.SupportTurn;
+        // }
+        // else if( ISPlayerTurn == false && AttackerAcState == AttackerAction.Block && BossUnitTarget == 1)
+        // {
+        //     AttackerStat.Health -= 1;
+        //     ISPlayerTurn = true;
+        //     tt = TeamTurn.SupportTurn;
+        // }
+        // else if (ISPlayerTurn == false && SupportAState == SupportAction.Block && BossUnitTarget == 0)
+        // {
+        //     //Debug.Log("Attack has been blocked");
+        //     SupportStat.Health -= 1;
+        //     ISPlayerTurn = true;
+        //     tt = TeamTurn.SupportTurn;
+        // }
 
 
         
     
         
-        if(AttackInput.WasPressedThisFrame())
-        {
-            if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn)
-            {
-                BossStat.Health --;
-                SupportAState = SupportAction.Attack;
-                tt = TeamTurn.AttackerTurn;
-                MagicMeter ++;
-            }
-            else if (ISPlayerTurn == true && tt == TeamTurn.AttackerTurn)
-            {
-                BossStat.Health -= 2;
-                AttackerAcState = AttackerAction.Attack;
-                tt = TeamTurn.None;
-                ISPlayerTurn = false;
-                BossUnitTarget = Random.Range(0,2);
-                MagicMeter ++;
-            }
-        }
+        // if(AttackInput.WasPressedThisFrame())
+        // {
+        //     if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn)
+        //     {
+        //         BossStat.Health --;
+        //         SupportAState = SupportAction.Attack;
+        //         tt = TeamTurn.AttackerTurn;
+        //         MagicMeter ++;
+        //     }
+        //     else if (ISPlayerTurn == true && tt == TeamTurn.AttackerTurn)
+        //     {
+        //         BossStat.Health -= 2;
+        //         AttackerAcState = AttackerAction.Attack;
+        //         tt = TeamTurn.None;
+        //         ISPlayerTurn = false;
+        //         BossUnitTarget = Random.Range(0,2);
+        //         MagicMeter ++;
+        //     }
+        // }
 
 
 
-        if(Keyboard.current.sKey.wasPressedThisFrame)
-        {
-            //Debug.Log("Time to block");
-            if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn)
-            {
-                SupportAState = SupportAction.Block;
-                tt = TeamTurn.AttackerTurn;
-                MagicMeter ++;
-            }
-            else if(ISPlayerTurn == true && tt == TeamTurn.AttackerTurn)
-            {
-                AttackerAcState = AttackerAction.Block;
-                tt = TeamTurn.None;
-                ISPlayerTurn = false;
-                BossUnitTarget = Random.Range(0,2);
-                MagicMeter ++;
-            }
+        // if(Keyboard.current.sKey.wasPressedThisFrame)
+        // {
+        //     //Debug.Log("Time to block");
+        //     if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn)
+        //     {
+        //         SupportAState = SupportAction.Block;
+        //         tt = TeamTurn.AttackerTurn;
+        //         MagicMeter ++;
+        //     }
+        //     else if(ISPlayerTurn == true && tt == TeamTurn.AttackerTurn)
+        //     {
+        //         AttackerAcState = AttackerAction.Block;
+        //         tt = TeamTurn.None;
+        //         ISPlayerTurn = false;
+        //         BossUnitTarget = Random.Range(0,2);
+        //         MagicMeter ++;
+        //     }
         
-        }
+        // }
 
-        if(Keyboard.current.dKey.wasPressedThisFrame)
-        {
-            if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn && MagicMeter > 0 && SupportStat.Health < 10 && AttackerStat.Health < 12)
-            {
-                SupportAState = SupportAction.Magic;
-                SupportStat.Health += 2;
-                AttackerStat.Health += 2;
-                tt = TeamTurn.AttackerTurn;
-                MagicMeter --;
-            }
-            else if(ISPlayerTurn == true && tt == TeamTurn.AttackerTurn && MagicMeter > 0)
-            {
-                AttackerAcState = AttackerAction.Magic;
-                BossStat.Health -= 4;
-                tt = TeamTurn.None;
-                ISPlayerTurn = false;
-                BossUnitTarget = Random.Range(0,2);
-                MagicMeter --;
+        // if(Keyboard.current.dKey.wasPressedThisFrame)
+        // {
+        //     if(ISPlayerTurn == true && tt == TeamTurn.SupportTurn && MagicMeter > 0 && SupportStat.Health < 10 && AttackerStat.Health < 12)
+        //     {
+        //         SupportAState = SupportAction.Magic;
+        //         SupportStat.Health += 2;
+        //         AttackerStat.Health += 2;
+        //         tt = TeamTurn.AttackerTurn;
+        //         MagicMeter --;
+        //     }
+        //     else if(ISPlayerTurn == true && tt == TeamTurn.AttackerTurn && MagicMeter > 0)
+        //     {
+        //         AttackerAcState = AttackerAction.Magic;
+        //         BossStat.Health -= 4;
+        //         tt = TeamTurn.None;
+        //         ISPlayerTurn = false;
+        //         BossUnitTarget = Random.Range(0,2);
+        //         MagicMeter --;
 
-            }
-        }
+        //     }
+        // }
 
-        if(BossStat.Health <= 0)
-        {
-            SceneManager.LoadScene("WinScreen");
-        }
+        // if(BossStat.Health <= 0)
+        // {
+        //     SceneManager.LoadScene("WinScreen");
+        // }
 
         SupportHealthTx.text = "Spirit " + SupportStat.Health + "/10";
         AttackerHealthTx.text = "Caster" + AttackerStat.Health + "/12";
@@ -181,9 +192,9 @@ public class GameManagerScript : MonoBehaviour
 
         
 
-        SetBossState(ba);
+        // SetBossState(ba);
 
-        SetTeamTurn(tt);
+        // SetTeamTurn(tt);
 
     }
 

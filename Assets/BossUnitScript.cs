@@ -13,4 +13,19 @@ public class BossUnitScript : CharacterScript
     {
         //Debug.Log($"Boss Health: {Health}");
     }
+    public override void TakeTurn()
+    {
+        Debug.Log("I'm Attacking, the boss");
+
+        if(GM.SupportBlock != true)
+        {
+            GM.ActiveChar = GM.SupportStat;
+            GM.SupportStat.Health--;
+        }
+        else
+        {
+            GM.ActiveChar = GM.SupportStat;
+            GM.SupportBlock = false;
+        }
+    }
 }

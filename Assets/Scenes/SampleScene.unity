@@ -566,6 +566,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a42beaa9ffd8ee34095248ed07288ce0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  GM: {fileID: 1568226883}
   Health: 10
   Attack: 1
 --- !u!1 &750686464
@@ -778,6 +779,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa707a898dc1860469396eba521568ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  GM: {fileID: 1568226883}
   Health: 0
   Attack: 0
 --- !u!4 &897821913
@@ -1014,7 +1016,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Block S
+  m_text: Magic (S)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1154,7 +1156,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.2, y: -4.04}
+  m_AnchoredPosition: {x: 1.2, y: -3.17}
   m_SizeDelta: {x: 3.1016, y: 0.4903}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1085241234
@@ -1242,7 +1244,7 @@ Transform:
   m_GameObject: {fileID: 1085241234}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.1000003, y: -4.07, z: 0}
+  m_LocalPosition: {x: 1.1000003, y: -3.2000003, z: 0}
   m_LocalScale: {x: 3.2072892, y: 0.5989, z: 0.5989}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1377,7 +1379,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Magic (D)
+  m_text: 'Block (D)
 
 '
   m_isRightToLeft: 0
@@ -1519,7 +1521,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.25, y: -3.12}
+  m_AnchoredPosition: {x: 1.25, y: -4.2400002}
   m_SizeDelta: {x: 3.1016, y: 0.4903}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1213206312
@@ -1626,6 +1628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c41f705db8bbc8c418c391cf9b645367, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  GM: {fileID: 0}
   Health: 12
   Attack: 2
 --- !u!1 &1327460976
@@ -1806,7 +1809,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1.96, y: -4.26}
+  m_AnchoredPosition: {x: -1.98, y: -3.22}
   m_SizeDelta: {x: 5.9692, y: 0.8435}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1525592604
@@ -1913,6 +1916,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6427316a935875c4e98f47495463491c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  GM: {fileID: 1568226883}
   Health: 40
   Attack: 1
 --- !u!1 &1568226882
@@ -1957,11 +1961,13 @@ MonoBehaviour:
   BossUnitTarget: 1
   MagicMeter: 0
   PlayerTurnTimer: 0.5
-  ISPlayerTurn: 1
+  SupportBlock: 0
+  AttackBlock: 0
   SupportHealthTx: {fileID: 1327460977}
   BossHealthTx: {fileID: 750686465}
   MagicMeterTx: {fileID: 1970162513}
   AttackerHealthTx: {fileID: 1960711046}
+  ActiveChar: {fileID: 0}
 --- !u!4 &1568226884
 Transform:
   m_ObjectHideFlags: 0
@@ -2153,7 +2159,7 @@ Transform:
   m_GameObject: {fileID: 1942101073}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.11, y: -3.1499999, z: 0}
+  m_LocalPosition: {x: 1.11, y: -4.27, z: 0}
   m_LocalScale: {x: 3.2072892, y: 0.5989, z: 0.5989}
   m_ConstrainProportionsScale: 0
   m_Children: []

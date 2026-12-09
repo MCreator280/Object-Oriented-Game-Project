@@ -4,14 +4,6 @@ using UnityEngine.InputSystem;
 public class SupportUnitScript : CharacterScript
 {
 
-    // public bool PlayerActiveTurn = true;
-    // public bool PlayerAttackMode = false;
-    // public float PlayerAttackTimer = 0;
-    // public Transform SupportTransform;
-    // public BossUnitScript BossStat;
-
-    
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,39 +14,35 @@ public class SupportUnitScript : CharacterScript
     void Update()
     {
 
-       
-
-        // if(PlayerActiveTurn == true)
-        // {
-        //     SupportTransform.position = new Vector3(-4.96f, -0.09f,0f);
-        // }
-
-        //  if(PlayerAttackMode == true)
-        // {
-        //     SupportTransform.position = new Vector3(3f,-0.09f,0f);
-        //     BossStat.Health --;
         
-        // }
-
-        // if(PlayerAttackTimer > 0)
-        // {
-        //     PlayerAttackTimer -= Time.deltaTime;
-        //     PlayerAttackMode = true;
-        //     PlayerActiveTurn = false;
-        //     return;
-        // }
-        // else
-        // {
-        //     PlayerActiveTurn = true;
-        //     PlayerAttackMode = false;
-        // }
-
-        // if(Keyboard.current.aKey.wasPressedThisFrame)
-        // {
-        //     //PlayerAttackMode = true;
-        //     PlayerAttackTimer = 1f;
-        // }
-
        
+    }
+
+    public override void TakeTurn()
+    {
+        Debug.Log("Supporter Time to Attack");
+        if(Keyboard.current.aKey.wasPressedThisFrame)
+        {
+            Debug.Log("I should be attacking");
+            GM.ActiveChar = GM.BossStat;
+            GM.BossStat.Health --;
+            GM.MagicMeter ++;
+        }
+        if(Keyboard.current.sKey.wasPressedThisFrame && GM.MagicMeter > 0)
+        {
+            Debug.Log("I'm doing magic");
+            GM.ActiveChar = GM.BossStat;
+            GM.SupportStat.Health += 2;
+            GM.AttackerStat.Health += 2;
+            GM.MagicMeter --;
+            
+        }
+        if(Keyboard.current.dKey.wasPressedThisFrame)
+        {
+            Debug.Log("I'm blocking");
+            GM.ActiveChar = GM.BossStat;
+            GM.SupportBlock = true;
+            GM.MagicMeter ++;
+        }
     }
 }
