@@ -12,20 +12,50 @@ public class BossUnitScript : CharacterScript
     void Update()
     {
         //Debug.Log($"Boss Health: {Health}");
+        if(GM.SupportISAlive == false)
+        {
+            GM.BossUnitTarget = 1;
+        }
+        // else
+        // {
+        //     GM.BossUnitTarget = Random.Range(0,2)
+        // }
+        if(GM.AttackerISAlive == false)
+        {
+            GM.BossUnitTarget = 0;
+        }
     }
     public override void TakeTurn()
     {
         Debug.Log("I'm Attacking, the boss");
 
-        if(GM.SupportBlock != true)
+        if(GM.BossUnitTarget == 0)
         {
-            GM.ActiveChar = GM.SupportStat;
-            GM.SupportStat.Health--;
+            if(GM.SupportBlock == false)
+            {
+                GM.ActiveChar = GM.SupportStat;
+                GM.SupportStat.Health -= 4;
+            }
+            else if (GM.SupportBlock == true)
+            {
+                GM.ActiveChar = GM.SupportStat;
+                GM.SupportStat.Health -= 2;
+            }
         }
-        else
+        else if (GM.BossUnitTarget == 1)
         {
-            GM.ActiveChar = GM.SupportStat;
-            GM.SupportBlock = false;
+            if(GM.AttackBlock == false)
+            {
+                GM.ActiveChar = GM.SupportStat;
+                GM.AttackerStat.Health -= 3;
+            }
+            else if(GM.AttackBlock == true)
+            {
+                GM.ActiveChar = GM.SupportStat;
+                GM.AttackerStat.Health -= 2;
+            }
         }
+
     }
+    
 }

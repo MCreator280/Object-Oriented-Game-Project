@@ -40,6 +40,9 @@ public class GameManagerScript : MonoBehaviour
 
     public bool SupportBlock = false;
     public bool AttackBlock = false;
+
+    public bool SupportISAlive = true;
+    public bool AttackerISAlive = true;
     
     public TextMeshPro SupportHealthTx;
     public TextMeshPro BossHealthTx;
@@ -71,6 +74,12 @@ public class GameManagerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        if( SupportISAlive == false && AttackerISAlive == false)
+        {
+            SceneManager.LoadScene("GameOverScreen");
+        }
+
 
         if(ActiveChar != null)
             ActiveChar.TakeTurn();
@@ -179,15 +188,15 @@ public class GameManagerScript : MonoBehaviour
         //     }
         // }
 
-        // if(BossStat.Health <= 0)
-        // {
-        //     SceneManager.LoadScene("WinScreen");
-        // }
+        if(BossStat.Health <= 0)
+        {
+            SceneManager.LoadScene("WinScreen");
+        }
 
         SupportHealthTx.text = "Spirit " + SupportStat.Health + "/10";
         AttackerHealthTx.text = "Caster" + AttackerStat.Health + "/12";
         BossHealthTx.text = "Boss Health:" + BossStat.Health;
-        MagicMeterTx.text = "Magic Meter: " + MagicMeter;
+        MagicMeterTx.text = "MP: " + MagicMeter;
 
 
         
